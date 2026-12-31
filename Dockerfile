@@ -1,34 +1,17 @@
-FROM node:24-slim
+FROM oven/bun:1.4.5
 
-# Declare a `/data` directory as a volume.
+# Declare the data volume.
 VOLUME /data
 
-# Install dependencies for Chrome.
+# Install Chromium and fonts.
 RUN apt-get update && apt-get install -y --no-install-recommends \
     chromium \
-    libnss3 \
-    libxkbcommon0 \
-    libgbm1 \
-    libasound2 \
     fonts-liberation \
-    ca-certificates
+    ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
 
-# Install `pnpm` using Core Pack.
-RUN corepack enable && corepack prepare pnpm@latest --activate
-
-# Use a non-root user.
-USER node
-
-# Declare a `/app` directory, this will be the working directory.
+# Declare the working directory.
 WORKDIR /app
-
-# Copy code & config.
-COPY --chown=node:node package.json               .
-COPY --chown=node:node pnpm-lock.yaml             .
-COPY --chown=node:node pnpm-workspace.yaml        .
-COPY --chown=node:node packages/home-trmnl-api    ./packages/home-trmnl-api
-COPY --chown=node:node packages/home-trmnl-core   ./packages/home-trmnl-core
-COPY --chown=node:node packages/home-trmnl-panels ./packages/home-trmnl-panels
 
 # Enable server logging.
 ENV DEBUG="home-trmnl:*"
@@ -45,11 +28,20 @@ ENV PUPPETEER_EXECUTABLE_PATH="/usr/bin/chromium"
 # Disable Puppeteer browser download.
 ENV PUPPETEER_SKIP_DOWNLOAD="true"
 
-# Install dependencies.
-RUN pnpm install --frozen-lockfile --prod
+# Copy Bun configuration.
+COPY package.json .
+COPY bun.lock     .
+COPY bunfig.toml  .
 
-# Expose application port (1992).
+# Install dependencies.
+RUN bun install --frozen-lockfile --production
+
+# Copy application code.
+COPY index.js .
+COPY src      ./src
+
+# Expose application port.
 EXPOSE 1992
 
 # Start the application.
-CMD ["node", "/app/packages/home-trmnl-api/src/index.js", "/data/config.yaml"]
+CMD ["bun", "/app/index.js", "/data/config.yaml", "/data/panels"]

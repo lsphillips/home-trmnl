@@ -1,7 +1,7 @@
 {
     "name" : "home-trmnl",
 
-    "version" : "0.5.3",
+    "version" : "0.6.0",
 
     "type" : "module",
 
@@ -24,27 +24,28 @@
 
     "dependencies" :
     {
-        "debug" : "4.4.3"
+        "hono" : "5.0.3",
+        "zod" : "4.6.7",
+        "puppeteer" : "26.2.0",
+        "debug" : "4.4.3",
+        "sharp" : "0.35.6"
     },
 
     "devDependencies" :
     {
-        "oxlint" : "1.66.0",
-        "cheerio" : "1.2.0",
-        "msw" : "2.12.9",
-        "sharp" : "0.34.5"
+        "oxlint" : "1.98.0"
+    },
+
+    "imports" :
+    {
+        "#panel" : "./src/panel.js",
+        "#components/*" : "./src/components/*"
     },
 
     "scripts" :
     {
-        "lint" : "oxlint",
-        "test" : "pnpm recursive run test",
-        "start" : "pnpm --filter home-trmnl-api run start"
-    },
-
-    "engines" :
-    {
-        "node" : ">=24.0.0"
+        "lint" : "oxlint --deny-warnings",
+        "lint:fix" : "oxlint --fix"
     },
 
     "private" : true

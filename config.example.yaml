@@ -1,48 +1,11 @@
-# Type: Object, Required: Yes
+# Before starting the server, place join-wifi.js and tube-status.js
+# in the panels directory passed to index.js (e.g. ./example/panels).
+# These are external panels. If you use different panels, update the
+# names and settings below to match your files and their schemas.
 #
-# General server settings.
-settings:
+# Replace the example device address, API key and WiFi credentials.
 
-  # Type: String, Required: No, Default: ./screens
-  #
-  # The path to the directory where the screen images are
-  # rendered to and served from.
-  #
-  # The file path is resolved relative to the location of
-  # configuration file.
-  #
-  # The directory doesn't need to exist, it is created by
-  # the server if it does not exist.
-  screenImagePath: screens
-
-  # Type: String, Required: No, Default: ./uploads
-  #
-  # The path to the directory where the reference screen
-  # images are written to.
-  #
-  # The file path is resolved relative to the location of
-  # configuration file.
-  #
-  # The directory doesn't need to exist, it is created by
-  # the server if it does not exist.
-  referenceImagePath: references
-
-  # Type: String, Required: No, Default: https://trmnl.app/api
-  #
-  # The base URI for the TRMNL API where the server will
-  # fetch the latest firmware information.
-  #
-  # You shouldn't need to change this.
-  trmnlApiUri: https://trmnl.app/api
-
-  # Type: Array, Required: Yes
-  #
-  # A collection of API keys that will grant access to the
-  # admin API.
-  adminApiKeys:
-    - "Q7F3G2N8W9KJ4RT1B6ZP0XHD5C2VYMA"
-
-# Type: Object, Required: Yes
+# Type: Array, Required: Yes
 #
 # Collection of devices that the server will manage.
 devices:
@@ -73,41 +36,48 @@ devices:
 
     # Type: String, Required: Yes
     #
-    # Defines the model of the device, which implies
-    # attributes bit-depth, screen size and rotation.
+    # Defines the model ID of the device that defines stuff
+    # like the display dimensionsas and supported palettes.
     #
-    # The value should be a model documented in the TRMNL
-    # style guide: https://trmnl.com/framework/docs/
-    model: TRMNL OG (2-bit)
+    # The model ID should be what is stated by the TRMNL
+    # models API: https://trmnl.app/api/models.
+    model: og_plus
+
+    # Type: String, Required: No
+    #
+    # Defines the palette ID to use when rendering display
+    # images for the device.
+    #
+    # If no palette is configured then the default palette
+    # for the device model is used.
+    #
+    # The palette ID should be what is stated by the TRMNL
+    # palettes API: https://trmnl.app/api/palettes.
+    palette: gray-4
 
     # Type: Number, Required: No, Default: 0
     #
     # Defines the device rotation, relative to the device's
     # native orientation (as defined by the model).
     #
-    # If configured, must either by 0, 90, 180, or 270.
+    # Must be 0, 90, 180 or 270 degrees.
     rotation: 0
+
+    # Type: Integer, Required: No, Default: 60
+    #
+    # The number of seconds the device should wait for
+    # a screen image to download.
+    #
+    # Must be between 5 and 60 seconds.
+    displayTimeout: 60
 
     # Type: Array, Required: Yes
     #
-    # The collection of screens for the device that
-    # will be cycled through.
-    screens:
+    # The device cycles through these screens in order.
+    # Each device must have at least one screen.
+    playlist:
 
-      - # Type: String, Required: Yes
-        #
-        # The type indicates how the screen should be
-        # generated. This can take the following values:
-        #   - `composed`
-        #     A screen that is generated on the fly using
-        #     configured panels organised into a layout.
-        #   - `referenced`
-        #     A screen that is already pre-generated and
-        #     uploaded to the server through the screen
-        #     upload API.
-        type: composed
-
-        # Type: Number, Required: No, Default: 300
+      - # Type: Positive integer, Required: No, Default: 300
         #
         # The number of seconds that the screen should be
         # visible for on the device before the next screen
@@ -136,7 +106,7 @@ devices:
 
         # Type: Array, Required: Yes
         #
-        # The collection of panels to render on the screen.
+        # Each name is the panel's filename without the .js extension.
         panels:
 
           # This is an example of a `join-wifi` panel.
@@ -150,7 +120,7 @@ devices:
 
               # Type: String, Required: Yes
               #
-              # The passowrd for the WiFi network being
+              # The password for the WiFi network being
               # joined.
               password: password
 
@@ -171,7 +141,7 @@ devices:
               # A message to render under the WiFi QR code.
               message: Join our Guest WiFi network
 
-          # This is an example of a `tfl-issues` panel.
+          # This is an example of a `tube-status` panel.
           - name: tube-status
             settings:
 
@@ -205,22 +175,3 @@ devices:
                 - piccadilly
                 - dlr
                 - elizabeth
-
-      - type: referenced
-
-        # Type: String, Required: No
-        #
-        # The name of the uploaded image that the screen
-        # will be referencing.
-        image: temperature
-
-        # Type: Number, Required: No, Default: 300
-        #
-        # The number of seconds that the screen should be
-        # visible for on the device before the next screen
-        # is requested.
-        #
-        # If the image you are referencing is uploaded on
-        # a schedule, make sure that this value is
-        # appropriately inline with that schedule time.
-        duration: 300

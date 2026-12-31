@@ -1,18 +1,14 @@
 # Home TRMNL
 
 > [!IMPORTANT]
-> This is still a tinkerer's project, still in its infancy and being developed primarily for my needs. Use at your own risk. A [CHANGELOG](./CHANGELOG.md) is being maintained starting from `v0.4.3`.
+> This is still a tinkerer's project, still in its infancy and being developed primarily for my needs. Use at your own risk.
 
 A home-made [TRMNL](https://usetrmnl.com/) server that is solely driven by a single configuration file.
-
-## Getting Started
-
-Please refer to the [Getting Started](./docs/getting-started.md) guide in the documentation.
 
 ## Local Development
 
 > [!NOTE]
-> You will need [Node.js](https://nodejs.org/) v24 (or higher), [PNPM](https://pnpm.io/) and [Docker](https://docs.docker.com/) installed.
+> You will need [Bun](https://bun.com/) v1.4.2 (or higher) and [Docker](https://docs.docker.com/) installed.
 
 ### Running
 
@@ -31,7 +27,7 @@ export DEBUG=home-trmnl:*
 Now you are ready to start the server that will be running on port `1992`:
 
 ``` bash
-pnpm run start
+bun index.js ./example/config.yaml ./example/panels
 ```
 
 > [!TIP]
@@ -39,24 +35,11 @@ pnpm run start
 
 ### Code Quality
 
-To perform code quality checks, powered by ESLint, run this command:
+To perform code quality checks, powered by `oxlint`, run this command:
 
 ``` bash
-pnpm run lint
+bun run lint
 ```
-
-Please refer to the [eslint.config.js](eslint.config.js) file to familiar yourself with the rules.
-
-### Tests
-
-To run project tests, run this command:
-
-``` bash
-pnpm test
-```
-
-> [!NOTE]
-> Test coverage is still not there yet; there is only robust functionality coverage for the panels.
 
 ### Building
 
