@@ -26,6 +26,11 @@ function createLogReader (request)
 	};
 }
 
+function readDeviceAddressHeader (headers)
+{
+	return headers.get(AddressHeader)?.trim().toUpperCase();
+}
+
 function readNumberHeader (headers, key, negativeIsAbsent = false)
 {
 	const header = headers.get(key);
@@ -56,8 +61,8 @@ export function readSetupDeviceRequest ({
 })
 {
 	return {
-		firmware : headers.get(FirmwareHeader),
-		address  : headers.get(AddressHeader)
+		address  : readDeviceAddressHeader(headers),
+		firmware : headers.get(FirmwareHeader)
 	};
 }
 
@@ -67,7 +72,7 @@ export function readUpdateDeviceDisplayRequest ({
 })
 {
 	return {
-		address           : headers.get(AddressHeader),
+		address           : readDeviceAddressHeader(headers),
 		key               : headers.get(KeyHeader),
 		firmware          : headers.get(FirmwareHeader),
 		battery           : {
@@ -84,8 +89,8 @@ export function readDeviceDisplayRequest ({
 })
 {
 	return {
-		address : headers.get(AddressHeader),
-		key     : headers.get(KeyHeader)
+		address  : readDeviceAddressHeader(headers),
+		key      : headers.get(KeyHeader)
 	};
 }
 
@@ -96,7 +101,7 @@ export function readUpdateDeviceLogsRequest (request)
 	} = request;
 
 	return {
-		address  : headers.get(AddressHeader),
+		address  : readDeviceAddressHeader(headers),
 		key      : headers.get(KeyHeader),
 		readLogs : createLogReader(request)
 	};
@@ -107,7 +112,7 @@ export function readDeviceStatusRequest ({
 })
 {
 	return {
-		address : headers.get(AddressHeader),
+		address : readDeviceAddressHeader(headers),
 		key     : headers.get(KeyHeader)
 	};
 }

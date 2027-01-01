@@ -61,7 +61,7 @@ export class ConfigReader
 			devices : z.array(z.object({
 				id             : z.string().trim().min(1),
 				key            : z.string().min(16),
-				address        : z.mac(),
+				address        : z.mac().trim().toUpperCase(),
 				autoUpdate     : z.boolean().default(true),
 				model          : z.enum(
 					models.map(m => m.id)
