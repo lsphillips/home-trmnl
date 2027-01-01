@@ -32,7 +32,11 @@ import {
 
 // - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-const log = debug('home-trmnl');
+const log = debug('home-trmnl:startup');
+
+// Startup logs should always be produced regardless of
+// environment configuration.
+log.enabled = true;
 
 // - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -133,9 +137,13 @@ export async function startHomeTrmnl (env, {
 	}
 
 	// Start API server.
-	return startApiServer({
+	const server = startApiServer({
 		hostname
 	}, {
 		deviceManager
 	});
+
+	log('Home TRMNL server is running on port %d.', server.port);
+
+	return server;
 }
