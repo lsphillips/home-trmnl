@@ -120,6 +120,9 @@ export function installApiEndpoints (app, {
 			return respondWithDeviceNotFound();
 		}
 
+		// Set timeout for request.
+		c.env.timeout(c.req.raw, device.displayTimeout);
+
 		let display;
 
 		try
